@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>clic lab — homepage redesign mockup</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F4F0E6;
+    --paper-2:#EDE7D8;
+    --ink:#16140F;
+    --ink-soft:#54503F;
+    --line:#D8D1BF;
+    --accent:#EA4A26;
+    --accent-ink:#fff;
+    --card:#FBF9F2;
+    --shadow:18px 18px 0 rgba(22,20,15,.08);
+    --maxw:1180px;
+  }
+  [data-theme="dark"]{
+    --paper:#0E0D0A;
+    --paper-2:#15140F;
+    --ink:#F4F0E6;
+    --ink-soft:#A8A290;
+    --line:#2A271F;
+    --accent:#FF6A45;
+    --card:#16140F;
+    --shadow:18px 18px 0 rgba(0,0,0,.4);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Newsreader",Georgia,serif;
+    font-size:19px;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+    transition:background .5s ease,color .5s ease;
+  }
+  body::before{
+    content:"";position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.045;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    mix-blend-mode:multiply;
+  }
+  [data-theme="dark"] body::before{mix-blend-mode:screen;opacity:.06}
+  .mono{font-family:"IBM Plex Mono",monospace;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px;position:relative;z-index:2}
+  a{color:inherit;text-decoration:none}
+  .ring{position:fixed;top:0;left:0;width:30px;height:30px;border:1.5px solid var(--accent);border-radius:50%;
+    transform:translate(-50%,-50%);pointer-events:none;z-index:9999;transition:width .18s,height .18s,opacity .25s,background .18s;opacity:0;mix-blend-mode:difference}
+  .ripple{position:fixed;border:2px solid var(--accent);border-radius:50%;pointer-events:none;z-index:9998;
+    transform:translate(-50%,-50%);animation:rip .55s ease-out forwards}
+  @keyframes rip{from{width:6px;height:6px;opacity:.9}to{width:80px;height:80px;opacity:0}}
+  @media (hover:none),(pointer:coarse){.ring{display:none}}
+  nav{position:sticky;top:0;z-index:100;background:color-mix(in srgb,var(--paper) 86%,transparent);
+    backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav-in{display:flex;align-items:center;justify-content:space-between;height:68px}
+  .logo{display:flex;align-items:center;gap:11px;font-family:"Fraunces";font-weight:600;font-size:1.45rem;letter-spacing:-.02em}
+  .logo .dot{width:13px;height:13px;border-radius:50%;background:var(--accent);position:relative;flex:none}
+  .logo .dot::after{content:"";position:absolute;inset:-6px;border:1.5px solid var(--accent);border-radius:50%;opacity:.5;animation:pulse 2.4s ease-out infinite}
+  @keyframes pulse{0%{transform:scale(.6);opacity:.7}100%{transform:scale(1.5);opacity:0}}
+  .logo small{font-family:"IBM Plex Mono";font-size:.6rem;letter-spacing:.18em;color:var(--ink-soft);text-transform:uppercase;font-weight:400;align-self:flex-end;margin-bottom:4px}
+  .navlinks{display:flex;align-items:center;gap:30px;font-family:"IBM Plex Mono";font-size:.78rem;letter-spacing:.06em;text-transform:uppercase}
+  .navlinks a{position:relative;padding:4px 0;color:var(--ink-soft);transition:color .2s}
+  .navlinks a:hover{color:var(--ink)}
+  .navlinks a::after{content:"";position:absolute;left:0;bottom:-2px;width:0;height:1.5px;background:var(--accent);transition:width .25s}
+  .navlinks a:hover::after{width:100%}
+  .toggle{width:34px;height:34px;border:1px solid var(--line);border-radius:50%;background:none;color:var(--ink);
+    cursor:pointer;display:grid;place-items:center;transition:border-color .2s,transform .3s}
+  .toggle:hover{border-color:var(--accent);transform:rotate(20deg)}
+  @media(max-width:760px){.navlinks a:not(.cta-mini){display:none}.logo small{display:none}}
+  header{padding:72px 0 40px;position:relative}
+  .eyebrow{color:var(--accent);margin-bottom:26px;display:flex;align-items:center;gap:10px}
+  .eyebrow::before{content:"";width:34px;height:1.5px;background:var(--accent)}
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:54px;align-items:center}
+  h1{font-family:"Fraunces";font-weight:500;font-size:clamp(2.6rem,5.6vw,4.6rem);line-height:1.02;letter-spacing:-.025em}
+  h1 em{font-style:italic;color:var(--accent)}
+  .lede{font-size:1.18rem;color:var(--ink-soft);margin:26px 0 34px;max-width:30ch}
+  .btnrow{display:flex;gap:14px;flex-wrap:wrap}
+  .btn{font-family:"IBM Plex Mono";font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;
+    padding:14px 24px;border:1.5px solid var(--ink);border-radius:40px;cursor:pointer;transition:.25s;display:inline-flex;gap:8px;align-items:center}
+  .btn.fill{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+  .btn.fill:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--ink)}
+  .btn.ghost:hover{background:var(--ink);color:var(--paper)}
+  .turing{background:var(--card);border:1.5px solid var(--ink);border-radius:18px;padding:24px;box-shadow:var(--shadow)}
+  .turing .tag{display:flex;justify-content:space-between;align-items:center;color:var(--ink-soft);margin-bottom:14px}
+  .turing .tag b{color:var(--accent)}
+  .prompt{font-size:.98rem;border-left:2px solid var(--accent);padding-left:12px;margin-bottom:18px;color:var(--ink-soft);font-style:italic}
+  .answers{display:grid;gap:12px}
+  .ans{text-align:left;font-family:"Newsreader";font-size:1rem;background:var(--paper);border:1.5px solid var(--line);
+    border-radius:12px;padding:14px 16px;cursor:pointer;transition:.18s;position:relative;color:var(--ink)}
+  .ans:hover{border-color:var(--accent);transform:translateX(3px)}
+  .ans .who{font-family:"IBM Plex Mono";font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;
+    position:absolute;top:-9px;right:14px;padding:2px 8px;border-radius:20px;opacity:0;transition:.2s}
+  .ans.reveal .who{opacity:1}
+  .ans.human .who{background:#3a7d44;color:#fff}
+  .ans.ai .who{background:var(--accent);color:#fff}
+  .ans.reveal{cursor:default}
+  .ans.dim{opacity:.5}
+  .verdict{margin-top:16px;font-size:.92rem;min-height:1.4em;color:var(--ink-soft)}
+  .verdict b{color:var(--ink);font-style:italic;font-family:"Newsreader"}
+  .again{font-family:"IBM Plex Mono";font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);
+    background:none;border:none;cursor:pointer;margin-top:14px;display:none;align-items:center;gap:6px}
+  .again.show{display:inline-flex}
+  .stat-strip{margin-top:18px;padding-top:16px;border-top:1px dashed var(--line);font-size:.86rem;color:var(--ink-soft)}
+  .stat-strip a{color:var(--accent);border-bottom:1px solid var(--accent)}
+  @media(max-width:860px){.hero-grid{grid-template-columns:1fr;gap:40px}}
+  section{padding:62px 0;border-top:1px solid var(--line)}
+  .sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:38px}
+  .sec-head .num{font-family:"IBM Plex Mono";font-size:.72rem;color:var(--accent)}
+  .sec-head h2{font-family:"Fraunces";font-weight:500;font-size:clamp(1.8rem,3.4vw,2.7rem);letter-spacing:-.02em}
+  .reveal-up{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+  .reveal-up.in{opacity:1;transform:none}
+  .themes{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .theme{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:26px;transition:.3s;position:relative;overflow:hidden}
+  .theme:hover{border-color:var(--ink);transform:translateY(-5px);box-shadow:var(--shadow)}
+  .theme .ico{width:42px;height:42px;color:var(--accent);margin-bottom:18px}
+  .theme h3{font-family:"Fraunces";font-weight:600;font-size:1.32rem;margin-bottom:10px;letter-spacing:-.01em}
+  .theme p{font-size:.96rem;color:var(--ink-soft)}
+  .theme .idx{position:absolute;top:18px;right:22px;font-family:"IBM Plex Mono";font-size:.7rem;color:var(--line)}
+  @media(max-width:760px){.themes{grid-template-columns:1fr}}
+  .pub-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:34px}
+  .spotlight{background:var(--ink);color:var(--paper);border-radius:18px;padding:34px;position:relative;overflow:hidden}
+  [data-theme="dark"] .spotlight{border:1.5px solid var(--line)}
+  .spotlight .big{font-family:"Fraunces";font-weight:600;font-size:5rem;line-height:.9;color:var(--accent);letter-spacing:-.04em}
+  .spotlight .big span{font-size:1.6rem;vertical-align:super}
+  .spotlight .meta{font-family:"IBM Plex Mono";font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;opacity:.65;margin:20px 0 10px}
+  .spotlight h3{font-family:"Fraunces";font-weight:500;font-size:1.5rem;line-height:1.12;margin-bottom:12px}
+  .spotlight p{font-size:.95rem;opacity:.8;margin-bottom:20px}
+  .spotlight a.read{font-family:"IBM Plex Mono";font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;
+    border-bottom:1.5px solid var(--accent);padding-bottom:3px;color:var(--paper)}
+  .spotlight::after{content:"";position:absolute;width:280px;height:280px;border:1.5px solid var(--accent);border-radius:50%;
+    right:-120px;bottom:-120px;opacity:.25}
+  .publist{display:flex;flex-direction:column}
+  .pub{padding:16px 0;border-bottom:1px solid var(--line);transition:.2s;display:block}
+  .pub:hover{padding-left:8px}
+  .pub .v{display:flex;justify-content:space-between;gap:12px;margin-bottom:5px}
+  .pub .venue{font-family:"IBM Plex Mono";font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+  .pub .yr{font-family:"IBM Plex Mono";font-size:.62rem;color:var(--ink-soft)}
+  .pub h4{font-family:"Newsreader";font-weight:500;font-size:1.05rem;line-height:1.25}
+  .pub:hover h4{color:var(--accent)}
+  @media(max-width:760px){.pub-grid{grid-template-columns:1fr}}
+  .latest{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .upd{border-left:2px solid var(--accent);padding:4px 0 4px 16px}
+  .upd .d{font-family:"IBM Plex Mono";font-size:.64rem;letter-spacing:.1em;color:var(--ink-soft);text-transform:uppercase;margin-bottom:6px}
+  .upd p{font-size:.96rem}
+  @media(max-width:760px){.latest{grid-template-columns:1fr;gap:22px}}
+  .people{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .person{text-align:center}
+  .ava{aspect-ratio:1;border-radius:16px;border:1.5px solid var(--ink);display:grid;place-items:center;
+    font-family:"Fraunces";font-weight:600;font-size:3rem;margin-bottom:16px;position:relative;overflow:hidden;
+    background:linear-gradient(150deg,var(--paper-2),var(--card))}
+  .ava .mono-init{color:var(--accent)}
+  .ava::after{content:"";position:absolute;inset:0;background:var(--accent);mix-blend-mode:color;opacity:.06}
+  .person.join .ava{border-style:dashed;border-color:var(--line);color:var(--ink-soft);font-size:2rem}
+  .person h3{font-family:"Fraunces";font-weight:600;font-size:1.18rem}
+  .person .role{font-family:"IBM Plex Mono";font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin:5px 0 10px}
+  .person p{font-size:.9rem;color:var(--ink-soft);margin-bottom:12px}
+  .person .links{display:flex;gap:14px;justify-content:center;font-family:"IBM Plex Mono";font-size:.66rem;letter-spacing:.06em;text-transform:uppercase}
+  .person .links a{color:var(--ink-soft);border-bottom:1px solid transparent;transition:.2s}
+  .person .links a:hover{color:var(--accent);border-color:var(--accent)}
+  @media(max-width:760px){.people{grid-template-columns:1fr;gap:34px}}
+  .join-band{background:var(--accent);color:#fff;border-radius:22px;padding:48px;display:grid;grid-template-columns:1.4fr 1fr;
+    gap:34px;align-items:center;position:relative;overflow:hidden}
+  .join-band h2{font-family:"Fraunces";font-weight:500;font-size:clamp(1.9rem,3.6vw,2.9rem);letter-spacing:-.02em;line-height:1.05}
+  .join-band p{opacity:.92;margin-top:14px;font-size:1.02rem;max-width:42ch}
+  .deadline{font-family:"IBM Plex Mono";font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;
+    background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.5);border-radius:30px;padding:8px 16px;display:inline-block;margin-top:22px}
+  .join-actions{display:flex;flex-direction:column;gap:12px}
+  .join-actions a{background:#fff;color:var(--accent);font-family:"IBM Plex Mono";font-size:.76rem;letter-spacing:.05em;
+    text-transform:uppercase;padding:16px 22px;border-radius:40px;text-align:center;transition:.25s;font-weight:500}
+  .join-actions a:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 rgba(0,0,0,.25)}
+  .join-actions a.outline{background:transparent;border:1.5px solid #fff;color:#fff}
+  .join-band::before{content:"";position:absolute;width:340px;height:340px;border:2px solid rgba(255,255,255,.25);
+    border-radius:50%;left:-140px;top:-160px}
+  @media(max-width:760px){.join-band{grid-template-columns:1fr;padding:34px}}
+  footer{border-top:1px solid var(--line);padding:54px 0 40px;margin-top:62px}
+  .foot-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:30px;margin-bottom:40px}
+  .foot-grid h5{font-family:"IBM Plex Mono";font-size:.64rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:16px}
+  .foot-grid a{display:block;font-size:.95rem;color:var(--ink);padding:4px 0;transition:.2s}
+  .foot-grid a:hover{color:var(--accent);padding-left:5px}
+  .foot-blurb{font-size:.95rem;color:var(--ink-soft);max-width:34ch;margin-top:14px}
+  .affil{font-family:"IBM Plex Mono";font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);margin-top:18px}
+  .foot-bottom{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:22px;
+    font-family:"IBM Plex Mono";font-size:.68rem;letter-spacing:.06em;color:var(--ink-soft);flex-wrap:wrap;gap:10px}
+  @media(max-width:760px){.foot-grid{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="ring" id="ring"></div>
+<nav>
+  <div class="wrap nav-in">
+    <a href="#" class="logo"><span class="dot"></span>clic <small>lab</small></a>
+    <div class="navlinks">
+      <a href="#research">Research</a>
+      <a href="#publications">Publications</a>
+      <a href="#people">People</a>
+      <a href="#join" class="cta-mini">Join</a>
+      <button class="toggle" id="toggle" aria-label="toggle theme">◐</button>
+    </div>
+  </div>
+</nav>
+<header>
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow mono">Cognition · Language · Interaction · Computation</div>
+        <h1 class="load">How people and AI systems <em>differ</em> — and how they <em>interact</em>.</h1>
+        <p class="lede load" style="animation-delay:.1s">A psychology &amp; AI research lab at Stony Brook University, directed by Cameron Jones.</p>
+        <div class="btnrow load" style="animation-delay:.2s">
+          <a href="#join" class="btn fill">Join the lab →</a>
+          <a href="#research" class="btn ghost">See the research</a>
+        </div>
+      </div>
+      <div class="turing load" style="animation-delay:.3s">
+        <div class="tag mono"><span>Live demo · <b>Spot the AI</b></span><span id="score">0 / 0</span></div>
+        <div class="prompt" id="prompt">"What's something small that made you happy this week?"</div>
+        <div class="answers" id="answers"></div>
+        <div class="verdict" id="verdict"></div>
+        <button class="again" id="again">↻ New pair</button>
+        <div class="stat-strip">
+          In our 2025 study, GPT-4.5 with a human persona was judged human <b style="color:var(--accent)">73%</b> of the time — more often than real people.
+          <a href="https://arxiv.org/abs/2503.23674" target="_blank">Read the paper ↗</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+<section id="research">
+  <div class="wrap">
+    <div class="sec-head reveal-up"><span class="num">01</span><h2>Research themes</h2></div>
+    <div class="themes">
+      <div class="theme reveal-up"><span class="idx mono">i</span>
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="6" cy="7" r="2.2"/><circle cx="18" cy="7" r="2.2"/><circle cx="12" cy="17" r="2.2"/><path d="M8 8l8 0M7 9l4 6M17 9l-4 6"/></svg>
+        <h3>Cognitive Models</h3>
+        <p>Using AI systems as computational models to test hypotheses about human cognition — theory of mind, world knowledge, and sensorimotor grounding.</p>
+      </div>
+      <div class="theme reveal-up" style="transition-delay:.08s"><span class="idx mono">ii</span>
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 6h11v8H8l-3 3v-3H3z"/><path d="M14 11h7v6h-2v2l-2-2h-3z"/></svg>
+        <h3>Human–AI Interaction</h3>
+        <p>How people interact with AI systems — and with each other — in real time. Trust, communicative pacts, and the Turing test.</p>
+      </div>
+      <div class="theme reveal-up" style="transition-delay:.16s"><span class="idx mono">iii</span>
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="3"/><path d="M12 4a8 8 0 0 1 0 16M12 4a8 8 0 0 0 0 16" opacity=".5"/><path d="M5 8c2 1.5 3 2 7 2s5-.5 7-2M5 16c2-1.5 3-2 7-2s5 .5 7 2" opacity=".5"/></svg>
+        <h3>Impacts of AI</h3>
+        <p>The longer-term effects of AI on human psychology and society — persuasion, deception, mental health — and how to mitigate harm.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="publications">
+  <div class="wrap">
+    <div class="sec-head reveal-up"><span class="num">02</span><h2>Publications</h2></div>
+    <div class="pub-grid">
+      <a class="spotlight reveal-up" href="https://arxiv.org/abs/2503.23674" target="_blank">
+        <div class="big">73<span>%</span></div>
+        <div class="meta">Preprint · 2025 · Spotlight</div>
+        <h3>Large Language Models Pass the Turing Test</h3>
+        <p>In a 5-minute, 3-party Turing test, GPT-4.5 prompted to adopt a human-like persona was judged to be human 73% of the time — significantly more often than the real humans were.</p>
+        <span class="read">Jones &amp; Bergen → read ↗</span>
+      </a>
+      <div class="publist reveal-up" style="transition-delay:.1s">
+        <a class="pub" href="https://dl.acm.org/doi/full/10.1145/3715275.3732108" target="_blank">
+          <div class="v"><span class="venue">ACM FAccT</span><span class="yr">2025</span></div>
+          <h4>People cannot distinguish GPT-4 from a human in a Turing test</h4></a>
+        <a class="pub" href="https://arxiv.org/abs/2507.16196" target="_blank">
+          <div class="v"><span class="venue">COLM</span><span class="yr">2025</span></div>
+          <h4>Do Large Language Models Have a Planning Theory of Mind? Evidence from MindGames</h4></a>
+        <a class="pub" href="https://aclanthology.org/2024.tacl-1.45/" target="_blank">
+          <div class="v"><span class="venue">TACL</span><span class="yr">2024</span></div>
+          <h4>Comparing Humans and LLMs on Theory of Mind Evaluation (EPITOME)</h4></a>
+        <a class="pub" href="https://aclanthology.org/2024.cl-4.7/" target="_blank">
+          <div class="v"><span class="venue">Computational Linguistics</span><span class="yr">2024</span></div>
+          <h4>Do Multimodal LLMs and Humans Ground Language Similarly?</h4></a>
+        <a class="pub mono" href="#" style="color:var(--accent);border:none;padding-top:18px">All publications →</a>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="latest">
+  <div class="wrap">
+    <div class="sec-head reveal-up"><span class="num">03</span><h2>Latest</h2></div>
+    <div class="latest">
+      <div class="upd reveal-up"><div class="d">Recruiting · Now open</div><p>We're recruiting our first PhD student and undergraduate RAs. Applications due <b>Dec 15</b>.</p></div>
+      <div class="upd reveal-up" style="transition-delay:.08s"><div class="d">New paper · 2025</div><p>"Large Language Models Pass the Turing Test" is live as a preprint.</p></div>
+      <div class="upd reveal-up" style="transition-delay:.16s"><div class="d">Published · FAccT 2025</div><p>Our interactive Turing test work appears at ACM FAccT.</p></div>
+    </div>
+  </div>
+</section>
+<section id="people">
+  <div class="wrap">
+    <div class="sec-head reveal-up"><span class="num">04</span><h2>People</h2></div>
+    <div class="people">
+      <div class="person reveal-up">
+        <div class="ava"><span class="mono-init">CJ</span></div>
+        <h3>Cameron Jones</h3>
+        <div class="role">Assistant Professor · PI</div>
+        <p>Psychology, Stony Brook University. PhD in Cognitive Science, UCSD 2024.</p>
+        <div class="links"><a href="https://camrobjones.com" target="_blank">Site</a><a href="#">Scholar</a><a href="#">Email</a></div>
+      </div>
+      <div class="person reveal-up" style="transition-delay:.08s">
+        <div class="ava"><span class="mono-init">JS</span></div>
+        <h3>John Stallings</h3>
+        <div class="role">MA Student</div>
+        <p>Psychology, Stony Brook. Researching AI &amp; mental health, and "AI psychosis."</p>
+        <div class="links"><a href="#">Scholar</a><a href="#">Email</a></div>
+      </div>
+      <div class="person join reveal-up" style="transition-delay:.16s">
+        <div class="ava">+</div>
+        <h3>You?</h3>
+        <div class="role">PhD &amp; RA positions</div>
+        <p>We're recruiting. Have a low bar for reaching out, even if you don't tick every box.</p>
+        <div class="links"><a href="#join" style="color:var(--accent)">Join the lab →</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="join" style="border:none">
+  <div class="wrap">
+    <div class="join-band reveal-up">
+      <div>
+        <h2>We're building the lab — come build it with us.</h2>
+        <p>Fully funded PhD positions and undergraduate RA roles, working on real-time human–AI interaction studies in a world-leading research environment.</p>
+        <div class="deadline">PhD deadline · December 15</div>
+      </div>
+      <div class="join-actions">
+        <a href="https://www.stonybrook.edu/commcms/psychology/graduate/application_instructions" target="_blank">Apply — SBU Psychology</a>
+        <a class="outline" href="mailto:lab@example.edu">Email your CV →</a>
+      </div>
+    </div>
+  </div>
+</section>
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a href="#" class="logo" style="font-size:1.3rem"><span class="dot"></span>clic <small>lab</small></a>
+        <p class="foot-blurb">Cognition, Language, Interaction &amp; Computation — research at the intersection of psychology and AI.</p>
+        <div class="affil">Stony Brook University<br>Department of Psychology · Long Island, NY</div>
+      </div>
+      <div><h5>Explore</h5><a href="#research">Research</a><a href="#publications">Publications</a><a href="#people">People</a><a href="#join">Join</a></div>
+      <div><h5>Find us</h5><a href="#">Google Scholar</a><a href="#">arXiv</a><a href="#">GitHub</a><a href="#">Bluesky / X</a></div>
+      <div><h5>Contact</h5><a href="mailto:lab@example.edu">lab@example.edu</a><a href="#">Newsletter</a><a href="#">Press inquiries</a></div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2025 Cameron Jones · clic lab</span>
+      <span>Mockup — redesign concept</span>
+    </div>
+  </div>
+</footer>
+<script>
+const root=document.documentElement, tog=document.getElementById('toggle');
+tog.onclick=()=>root.setAttribute('data-theme', root.getAttribute('data-theme')==='dark'?'light':'dark');
+const ring=document.getElementById('ring');
+let rx=0,ry=0,tx=0,ty=0;
+addEventListener('mousemove',e=>{tx=e.clientX;ty=e.clientY;ring.style.opacity=1});
+addEventListener('mouseout',()=>ring.style.opacity=0);
+(function loop(){rx+=(tx-rx)*.18;ry+=(ty-ry)*.18;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(loop)})();
+addEventListener('mousedown',e=>{
+  const r=document.createElement('div');r.className='ripple';
+  r.style.left=e.clientX+'px';r.style.top=e.clientY+'px';document.body.appendChild(r);
+  setTimeout(()=>r.remove(),560);
+  ring.style.width='18px';ring.style.height='18px';ring.style.background='var(--accent)';
+});
+addEventListener('mouseup',()=>{ring.style.width='30px';ring.style.height='30px';ring.style.background='transparent'});
+document.querySelectorAll('a,button,.ans,.theme').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{ring.style.width='46px';ring.style.height='46px'});
+  el.addEventListener('mouseleave',()=>{ring.style.width='30px';ring.style.height='30px'});
+});
+const rounds=[
+  {q:"What's something small that made you happy this week?",
+   human:"my downstairs neighbour's cat has started waiting for me by the mailboxes lol",
+   ai:"A small thing that brought me joy was savoring a warm cup of coffee while watching the morning light."},
+  {q:"Describe the worst haircut you ever got.",
+   human:"ok so i asked for a trim and came out looking like a Lego man. did not speak for a day",
+   ai:"I once received a haircut that was far too short and uneven, which left me feeling quite self-conscious."},
+  {q:"What do you usually do when you can't sleep?",
+   human:"reorganize my entire camera roll at 3am and then feel worse, you?",
+   ai:"When I have trouble sleeping, I find it helpful to read a book or practice some deep breathing exercises."},
+];
+let idx=0,correct=0,total=0;
+const ansBox=document.getElementById('answers'),promptEl=document.getElementById('prompt'),
+      verdict=document.getElementById('verdict'),again=document.getElementById('again'),scoreEl=document.getElementById('score');
+function render(){
+  const r=rounds[idx];promptEl.textContent='"'+r.q+'"';verdict.textContent='';again.classList.remove('show');
+  const order=Math.random()<.5?[['human',r.human],['ai',r.ai]]:[['ai',r.ai],['human',r.human]];
+  ansBox.innerHTML='';
+  order.forEach(([who,txt])=>{
+    const b=document.createElement('button');b.className='ans';
+    b.innerHTML='<span class="who">'+(who==='ai'?'AI':'Human')+'</span>'+txt;
+    b.onclick=()=>pick(who,b);ansBox.appendChild(b);
+  });
+}
+function pick(who,btn){
+  total++;const right=who==='ai';if(right)correct++;
+  document.querySelectorAll('.ans').forEach(a=>{
+    a.classList.add('reveal');a.onclick=null;
+    a.classList.add(a.querySelector('.who').textContent==='AI'?'ai':'human');
+    if(a!==btn)a.classList.add('dim');
+  });
+  verdict.innerHTML=right?'✓ Correct — that one was the AI. <b>But it&#39;s getting harder.</b>':'✗ That was the human. <b>The AI fooled you.</b>';
+  scoreEl.textContent=correct+' / '+total;again.classList.add('show');
+}
+again.onclick=()=>{idx=(idx+1)%rounds.length;render()};
+render();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.15});
+document.querySelectorAll('.reveal-up').forEach(el=>io.observe(el));
+const st=document.createElement('style');
+st.textContent='.load{opacity:0;transform:translateY(18px);animation:rise .8s cubic-bezier(.2,.8,.2,1) forwards}@keyframes rise{to{opacity:1;transform:none}}';
+document.head.appendChild(st);
+</script>
+</body>
+</html>
